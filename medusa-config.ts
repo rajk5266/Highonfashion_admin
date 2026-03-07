@@ -17,18 +17,21 @@ module.exports = defineConfig({
       cookieSecret: process.env.COOKIE_SECRET || "supersecret",
     }
   },
-    modules: [
-      {
-          resolve: "./src/modules/brand",
-      }
-      // {
-        // resolve: "./src/modules/payment-razorpay",
-        // id: "razorpay",
-        // options: {
-        //   key_id: process.env.RAZORPAY_KEY_ID,
-        //   key_secret: process.env.RAZORPAY_KEY_SECRET,
-        //   account: process.env.RAZORPAY_ACCOUNT,
-        // },
-      // }
-    ]
+  modules: [
+    {
+      resolve: "./src/modules/brand",
+    },
+    {
+      resolve: "./src/modules/collection_extension",
+    }
+    // {
+    // resolve: "./src/modules/payment-razorpay",
+    // id: "razorpay",
+    // options: {
+    //   key_id: process.env.RAZORPAY_KEY_ID,
+    //   key_secret: process.env.RAZORPAY_KEY_SECRET,
+    //   account: process.env.RAZORPAY_ACCOUNT,
+    // },
+    // }
+  ]
 })
