@@ -32,24 +32,53 @@ const CollectionWidget = ({ data }: DetailWidgetProps<AdminCollection>) => {
   }, [data.id])
 
   const saveExtension = async () => {
-    setSaving(true)
-    setSaved(false)
-    try {
-      await fetch(`/admin/collection-extension/${data.id}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          color: color || null,
-          image: image || null,
-        }),
-      })
-      setSaved(true)
-    } catch (err) {
-      console.error("Failed to save collection extension", err)
-    } finally {
-      setSaving(false)
-    }
+  setSaving(true)
+  setSaved(false)
+
+  try {
+    const res = await fetch(`/admin/collection-extension/${data.id}`, {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        color: color || null,
+        image: image || null,
+      }),
+    })
+
+    const responseData = await res.json()
+
+    setSaved(true)
+  } catch (err) {
+    console.error("Failed to save collection extension", err)
+  } finally {
+    setSaving(false)
   }
+}
+  // const saveExtension = async () => {
+  //   setSaving(true)
+  //   setSaved(false)
+  //   try {
+  //     await fetch(`/admin/collection-extension/${data.id}`, {
+  //       method: "POST",
+  //       credentials: "include",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify({
+  //         color: color || null,
+  //         image: image || null,
+  //       }),
+  //     })
+  //     setSaved(true)
+  //   } catch (err) {
+  //     console.error("Failed to save collection extension", err)
+  //   } finally {
+  //     setSaving(false)
+  //   }
+  // }
 
   return (
     <Container className="flex flex-col gap-y-4 p-6">
